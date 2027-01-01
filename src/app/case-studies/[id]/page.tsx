@@ -6,6 +6,7 @@ import { CaseImagePlaceholder } from "@/components/sections/CaseImagePlaceholder
 import { CTA } from "@/components/sections/CTA";
 import { Cell, Label, PageHero, SpecGrid } from "@/components/ui/Sheet";
 import { caseStudies, getCaseStudy } from "@/data/case-studies";
+import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -18,9 +19,11 @@ export async function generateMetadata(props: PageProps<"/case-studies/[id]">): 
   if (!study) return {};
   const n = caseStudies.indexOf(study) + 1;
   return {
-    title: `Case study ${String(n).padStart(2, "0")}: ${study.practice}`,
-    description: `Placeholder ${study.type} case study ${n} from ${SITE.name}'s ${study.practice} practice. Replace with an approved write-up before launch.`,
-    alternates: { canonical: `/case-studies/${study.id}` },
+    ...pageMetadata({
+      title: `Case study ${String(n).padStart(2, "0")}: ${study.practice}`,
+      description: `Placeholder ${study.type} case study ${n} from ${SITE.name}'s ${study.practice} practice. Replace with an approved write-up before launch.`,
+      path: `/case-studies/${study.id}`,
+    }),
     robots: { index: false },
   };
 }

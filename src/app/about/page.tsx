@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { CTA } from "@/components/sections/CTA";
 import { Stats } from "@/components/sections/Stats";
 import { Team } from "@/components/sections/Team";
@@ -9,12 +8,14 @@ import { RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { Label, PageHero } from "@/components/ui/Sheet";
 import { values } from "@/data/team";
+import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About",
   description: `Learn about ${SITE.name}, the technology company behind cloud platforms, production AI, cybersecurity, and custom software.`,
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

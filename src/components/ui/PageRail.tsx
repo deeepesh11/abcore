@@ -2,6 +2,7 @@
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { howToSteps } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -101,7 +102,7 @@ const PLATES = [
   { n: "04", label: "SOFTWARE", y: 312 },
 ] as const;
 
-function platePattern(label: (typeof PLATES)[number]["label"], x: number, y: number) {
+function platePattern(label: (typeof PLATES)[number]["label"]) {
   if (label === "CLOUD") {
     return "M8 42h68M16 42c0-12 8-20 18-20 4-10 22-10 26 0 10 0 16 8 16 20M24 50h10M42 50h10M60 50h8";
   }
@@ -141,7 +142,7 @@ function SolutionsFigure({ on, reduce, run, focus, onFocus }: FigureProps) {
                 {...draw(on, reduce, 0.4 + i * 0.1, 0.55)}
               />
               <g transform={`translate(164 ${plate.y + 6})`}>
-                <motion.path d={platePattern(plate.label, 0, 0)} strokeWidth={1.25} {...draw(on, reduce, 0.62 + i * 0.1, 0.5)} />
+                <motion.path d={platePattern(plate.label)} strokeWidth={1.25} {...draw(on, reduce, 0.62 + i * 0.1, 0.5)} />
               </g>
               <Mono x={34} y={plate.y + 32} on={on} reduce={reduce} delay={0.75 + i * 0.08}>
                 {`${plate.n}  ${plate.label}`}
@@ -170,14 +171,20 @@ function SolutionsFigure({ on, reduce, run, focus, onFocus }: FigureProps) {
   );
 }
 
-const STEPS = [
-  { n: "01", label: "DISCOVER", time: "1–2 WKS", y: 58 },
-  { n: "02", label: "DESIGN", time: "2–3 WKS", y: 148 },
-  { n: "03", label: "BUILD", time: "6–12 WKS", y: 238 },
-  { n: "04", label: "LAUNCH", time: "ONGOING", y: 328 },
-] as const;
+/** "2-4 weeks, then ongoing" becomes "2–4 WKS+", so the drawing always agrees with the page. */
+function railTime(timeframe: string) {
+  const range = timeframe.match(/^\d+-\d+/)?.[0].replace("-", "–");
+  return range ? `${range} WKS${timeframe.includes("ongoing") ? "+" : ""}` : "";
+}
 
-function ProcessFigure({ on, reduce, run, focus, onFocus }: FigureProps) {
+const STEPS = howToSteps.map((step, i) => ({
+  n: String(i + 1).padStart(2, "0"),
+  label: step.title.split(" ")[0].toUpperCase(),
+  time: railTime(step.timeframe),
+  y: 58 + i * 90,
+}));
+
+function ProcessFigure({ on, reduce, focus, onFocus }: FigureProps) {
   return (
     <g fill="none" stroke="currentColor">
       <Chrome on={on} reduce={reduce} />
@@ -315,10 +322,11 @@ function AboutFigure({ on, reduce, run, focus, onFocus }: FigureProps) {
           onPointerEnter={(e) => e.pointerType === "mouse" && onFocus(col.i)}
           onPointerLeave={(e) => e.pointerType === "mouse" && onFocus(null)}
         >
-          <motion.rect x={col.x} y={48} width={88} height={268} className="fill-paper" strokeWidth={1.15} {...draw(on, reduce, 0.4 + col.i * 0.1, 0.6)} />
+          <motion.rect x={col.x} y={48} width={88} height={268} className="fill-paper" strokeWidth={focus === col.i ? 1.75 : 1.15} {...draw(on, reduce, 0.4 + col.i * 0.1, 0.6)} />
           <Mono x={col.x + 12} y={72} on={on} reduce={reduce} delay={0.7 + col.i * 0.08}>
             {col.label}
           </Mono>
+          {focus === col.i && <rect x={col.x + 68} y={296} width={8} height={8} fill={ACCENT} stroke="none" />}
           {nodes.map((y, n) => (
             <g key={y}>
               <motion.rect x={col.x + 14} y={y} width={12} height={12} {...draw(on, reduce, 0.8 + n * 0.08, 0.3)} />
