@@ -115,13 +115,13 @@ Copy [`.env.example`](.env.example) to `.env.local`.
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for sitemap, Open Graph, JSON-LD |
-| `SMTP_HOST` `SMTP_PORT` `SMTP_SECURE` | SMTP server. Defaults: `smtp.gmail.com`, `587`, STARTTLS |
-| `SMTP_USER` `SMTP_PASS` | Mailbox and Google App Password |
+| `SMTP_HOST` `SMTP_PORT` `SMTP_SECURE` | SMTP server. Defaults: `smtpout.secureserver.net`, `465`, TLS |
+| `SMTP_USER` `SMTP_PASS` | Mailbox address and mailbox password |
 | `CONTACT_TO_EMAIL` | Inbox that receives enquiries |
 | `CONTACT_FROM_EMAIL` | From line. Defaults to `AB core Website <SMTP_USER>` |
 | `RESEND_API_KEY` `RESEND_AUDIENCE_ID` | Newsletter audience |
 
-Gmail: turn on 2-Step Verification, create an [App Password](https://myaccount.google.com/apppasswords), then restart `pnpm dev`.
+Mail for `abcore.in` is hosted by GoDaddy, and the domain's SPF and DMARC records reject mail sent through other servers. Use the mailbox password, not the GoDaddy account password. In `.env.local`, quote the password and write `$` as `\$`; in Vercel, enter it as is. Restart `pnpm dev` or redeploy after changing these values.
 
 ## Deploy
 
