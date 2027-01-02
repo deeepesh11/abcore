@@ -1,8 +1,7 @@
 import nodemailer from "nodemailer";
+import { enquiryHtml, enquirySubject, enquiryText } from "@/lib/emails/enquiry";
+import { EMAIL_LOGO } from "@/lib/emails/logo";
 import type { ContactInput } from "@/lib/validations";
-
-const escapeHtml = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export type SmtpConfig = {
   host: string;
@@ -41,18 +40,6 @@ export function getSmtpConfig(): SmtpConfig | null {
   return { host, port, secure, user, pass, to, from };
 }
 
-export function enquiryHtml(d: ContactInput): string {
-  return `
-    <h2>New website enquiry</h2>
-    <p><strong>Name:</strong> ${escapeHtml(d.name)}</p>
-    <p><strong>Email:</strong> ${escapeHtml(d.email)}</p>
-    <p><strong>Company:</strong> ${escapeHtml(d.company)}</p>
-    <p><strong>Phone:</strong> ${escapeHtml(d.phone || "-")}</p>
-    <p><strong>Service:</strong> ${escapeHtml(d.service)}</p>
-    <p><strong>Message:</strong></p>
-    <p>${escapeHtml(d.message).replace(/\n/g, "<br>")}</p>`;
-}
-
 export async function sendContactEmail(d: ContactInput, config: SmtpConfig): Promise<void> {
   const transporter = nodemailer.createTransport({
     host: config.host,
@@ -65,17 +52,18 @@ export async function sendContactEmail(d: ContactInput, config: SmtpConfig): Pro
     from: config.from,
     to: config.to,
     replyTo: d.email,
-    subject: `New enquiry from ${d.name} (${d.company})`,
+    subject: enquirySubject(d),
     html: enquiryHtml(d),
-    text: [
-      "New website enquiry",
-      `Name: ${d.name}`,
-      `Email: ${d.email}`,
-      `Company: ${d.company}`,
-      `Phone: ${d.phone || "-"}`,
-      `Service: ${d.service}`,
-      "",
-      d.message,
-    ].join("\n"),
+    text: enquiryText(d),
+    attachments: [
+      {
+        filename: "logo.png",
+        content: EMAIL_LOGO.base64,
+        encoding: "base64",
+        contentType: "image/png",
+        contentDisposition: "inline",
+        cid: EMAIL_LOGO.cid,
+      },
+    ],
   });
 }
