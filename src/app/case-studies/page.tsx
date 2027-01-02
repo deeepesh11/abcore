@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CaseStudyGrid } from "@/components/sections/CaseStudyGrid";
 import { CTA } from "@/components/sections/CTA";
 import { PageHero } from "@/components/ui/Sheet";
+import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Case studies",
   description: `Selected ${SITE.name} web and app projects. Placeholder entries until client-approved case studies are published.`,
-  alternates: { canonical: "/case-studies" },
-};
+  path: "/case-studies",
+});
 
 export default function CaseStudiesPage(props: PageProps<"/case-studies">) {
   return (

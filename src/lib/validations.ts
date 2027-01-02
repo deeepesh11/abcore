@@ -9,9 +9,9 @@ export const SERVICES = [
 ] as const;
 
 export const contactSchema = z.object({
-  name: z.string().trim().min(2, "Please enter your full name."),
-  email: z.email("Please enter a valid email address."),
-  company: z.string().trim().min(2, "Please enter your company name."),
+  name: z.string().trim().min(2, "Please enter your full name.").max(100, "Please keep your name under 100 characters."),
+  email: z.email("Please enter a valid email address.").max(254, "Please enter a valid email address."),
+  company: z.string().trim().min(2, "Please enter your company name.").max(150, "Please keep the company name under 150 characters."),
   phone: z
     .string()
     .trim()
@@ -23,6 +23,8 @@ export const contactSchema = z.object({
     .trim()
     .min(20, "Please tell us a bit more (at least 20 characters).")
     .max(2000, "Please keep your message under 2000 characters."),
+  /** Honeypot: hidden from people, so any value means a bot. Never validated as an error. */
+  website: z.string().optional(),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;

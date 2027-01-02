@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/Button";
+import { Honeypot } from "@/components/ui/Honeypot";
 import { Input, Select, Textarea } from "@/components/ui/Input";
 import { contactSchema, SERVICES, type ContactInput } from "@/lib/validations";
 
@@ -83,6 +84,7 @@ export function ContactForm() {
           </div>
           <Select label="Service of interest" options={SERVICES} error={errors.service?.message} {...register("service")} />
           <Textarea label="How can we help?" error={errors.message?.message} {...register("message")} />
+          <Honeypot {...register("website")} />
           {serverError && (
             <p role="alert" className="border border-red-800 px-4 py-3 font-mono text-[13px] tracking-[0.02em] text-red-800">{serverError}</p>
           )}

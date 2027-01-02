@@ -9,6 +9,9 @@ import {
 } from "@/data/case-studies";
 import { cn } from "@/lib/utils";
 
+/** Position in the full list, so it matches the detail page under any filter. */
+const caseNumber = (c: (typeof caseStudies)[number]) => String(caseStudies.indexOf(c) + 1).padStart(2, "0");
+
 /**
  * Filterable grid. The active filter lives in `?type=web|app`, so every state is a plain,
  * shareable link. Renders on the server; no client JS needed.
@@ -64,7 +67,7 @@ export async function CaseStudyGrid({
                 <div>
                   <div className="flex min-h-8 items-start justify-between gap-4">
                     <Label>
-                      Case {String(i + 1).padStart(2, "0")} / {c.practice}
+                      Case {caseNumber(c)} / {c.practice}
                     </Label>
                     <span className="border border-ink px-2 py-1 font-mono text-[13px] font-medium uppercase leading-none tracking-[0.08em] text-ink">
                       {c.type}
@@ -82,7 +85,7 @@ export async function CaseStudyGrid({
                     href={`/case-studies/${c.id}`}
                     className="link-draw mt-5 inline-flex items-center gap-1.5 font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-ink"
                   >
-                    View<span className="sr-only"> case study {String(i + 1).padStart(2, "0")}</span>
+                    View<span className="sr-only"> case study {caseNumber(c)}</span>
                     <ArrowRight aria-hidden className="size-3.5" />
                   </Link>
                 </div>

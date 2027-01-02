@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { Honeypot } from "@/components/ui/Honeypot";
 import { newsletterSchema, type NewsletterInput } from "@/lib/validations";
 
 type Status = { kind: "idle" } | { kind: "success" } | { kind: "error"; message: string };
@@ -78,13 +79,7 @@ export function Newsletter() {
           aria-describedby="ft-status"
           {...register("email", { onChange: () => status.kind !== "idle" && setStatus({ kind: "idle" }) })}
         />
-        {/* Honeypot: hidden from people and assistive tech; bots tend to fill it. */}
-        <div aria-hidden="true" inert style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}>
-          <label>
-            Leave this field empty
-            <input type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
-          </label>
-        </div>
+        <Honeypot {...register("website")} />
         <button type="submit" aria-label="Subscribe" disabled={isSubmitting} style={isSubmitting ? { opacity: 0.6 } : undefined}>
           <ArrowRight aria-hidden className="size-[18px]" />
         </button>

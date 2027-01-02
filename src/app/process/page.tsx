@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { CTA } from "@/components/sections/CTA";
 import { Reveal } from "@/components/ui/Reveal";
 import { Cell, Label, PageHero, SpecGrid } from "@/components/ui/Sheet";
 import { howToSteps } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Process",
   description: `How ${SITE.name} ships: discover, design, build, and launch, with the deliverables and typical timeframe for each step.`,
-  alternates: { canonical: "/process" },
-};
+  path: "/process",
+});
 
 export default function ProcessPage() {
   const total = String(howToSteps.length).padStart(2, "0");
