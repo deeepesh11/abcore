@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Reveal } from "@/components/ui/Reveal";
 import { Cell, Label, SpecGrid } from "@/components/ui/Sheet";
+import { pageMetadata } from "@/lib/metadata";
 import { SITE } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
   description: `Contact ${SITE.name}. Tell us about your cloud, AI, security, or software initiative. We reply within one business day.`,
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

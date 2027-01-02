@@ -13,7 +13,7 @@ Paths are relative to the project root (`e:\ABCD\web`).
 | `120 Kearny Street, Suite 800, San Francisco, CA 94108` | `src/lib/utils.ts` (`SITE.address`) | Footer address and "Direction" map link |
 | `Mon-Fri, 9:00 AM - 6:00 PM PT` | `src/lib/utils.ts` (`SITE.hours`) | Contact page |
 | LinkedIn / Twitter / Instagram root URLs | `src/lib/utils.ts` (`SITE.social`) | Point at the real company profiles |
-| "Studio North" credit and `#` link | `src/components/layout/Footer.tsx` (bottom bar) | Replace or remove |
+| "Studio North" credit (plain text, no link) | `src/components/layout/Footer.tsx` (bottom bar) | Replace or remove |
 | Company name "AB core", tagline, description | `src/lib/utils.ts` (`SITE`), `public/logo-*.svg`, `src/components/brand/Logo.tsx` | Renaming the brand means replacing the SVG lockup, mark, and wordmark |
 | "Technology company - Est. 2012" | `src/components/sections/Hero.tsx` | Claim (founding year) |
 

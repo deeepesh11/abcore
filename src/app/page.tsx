@@ -9,6 +9,10 @@ import { SolutionCards } from "@/components/sections/SolutionCards";
 import { Stats } from "@/components/sections/Stats";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { WhyUs } from "@/components/sections/WhyUs";
+import { pageMetadata } from "@/lib/metadata";
+import { SITE } from "@/lib/utils";
+
+export const metadata = pageMetadata({ description: SITE.description, path: "/" });
 
 export default function HomePage() {
   return (

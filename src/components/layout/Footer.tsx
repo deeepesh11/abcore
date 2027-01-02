@@ -1,4 +1,5 @@
 import { Mail, MapPin } from "lucide-react";
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/layout/CookieSettingsButton";
 import { FooterWordmark } from "@/components/layout/FooterWordmark";
@@ -49,6 +50,13 @@ function Logo() {
       </svg>
     </Link>
   );
+}
+
+/** Cached so the static pages can read the clock; refreshes daily. */
+async function CurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
 }
 
 export function Footer() {
@@ -163,7 +171,7 @@ export function Footer() {
 
         <div className="bottom">
           <p className="copyright">
-            ©2026 {SITE.name}. All rights reserved. Concept crafted by&nbsp;<a href="#">Studio North</a>
+            ©<CurrentYear /> {SITE.name}. All rights reserved. Concept crafted by&nbsp;Studio North
           </p>
           <nav className="legal" aria-label="Legal">
             {LEGAL_LINKS.map((l) => (

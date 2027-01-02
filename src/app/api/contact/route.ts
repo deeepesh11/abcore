@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSmtpConfig, sendContactEmail } from "@/lib/mail";
+import { clientAddress, rateLimit } from "@/lib/rate-limit";
 import { contactSchema } from "@/lib/validations";
 
 export async function POST(request: Request) {
@@ -15,6 +16,20 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please check the form and try again." }, { status: 422 });
   }
   const d = parsed.data;
+
+  // Honeypot: people never see this field. Pretend it worked so bots learn nothing.
+  if (d.website) {
+    return NextResponse.json({ ok: true });
+  }
+
+  const retryAfter = rateLimit(clientAddress(request));
+  if (retryAfter > 0) {
+    return NextResponse.json(
+      { error: "Too many messages sent. Please try again in a few minutes." },
+      { status: 429, headers: { "Retry-After": String(retryAfter) } },
+    );
+  }
+
   const smtp = getSmtpConfig();
 
   if (!smtp) {
