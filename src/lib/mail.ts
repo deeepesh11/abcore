@@ -19,24 +19,26 @@ function required(name: string): string | undefined {
   return value ? value : undefined;
 }
 
-/** Gmail app passwords are often copied with spaces; SMTP expects the 16 characters only. */
-function smtpPassword(): string | undefined {
+/** Gmail app passwords are often copied with spaces. Other providers allow spaces in passwords. */
+function smtpPassword(host: string): string | undefined {
   const value = required("SMTP_PASS");
-  return value?.replace(/\s+/g, "");
+  return host === "smtp.gmail.com" ? value?.replace(/\s+/g, "") : value;
 }
 
 export function getSmtpConfig(): SmtpConfig | null {
-  const host = required("SMTP_HOST") ?? "smtp.gmail.com";
+  const host = required("SMTP_HOST") ?? "smtpout.secureserver.net";
   const user = required("SMTP_USER");
-  const pass = smtpPassword();
+  const pass = smtpPassword(host);
   const to = required("CONTACT_TO_EMAIL");
   if (!user || !pass || !to) return null;
 
-  const port = Number(required("SMTP_PORT") ?? "587");
-  const secure = (required("SMTP_SECURE") ?? "false").toLowerCase() === "true";
+  const parsedPort = Number(required("SMTP_PORT") ?? "465");
+  const port = Number.isFinite(parsedPort) ? parsedPort : 465;
+  // Port 465 uses TLS from the start; other ports upgrade with STARTTLS.
+  const secure = (required("SMTP_SECURE") ?? String(port === 465)).toLowerCase() === "true";
   const from = required("CONTACT_FROM_EMAIL") ?? `AB core Website <${user}>`;
 
-  return { host, port: Number.isFinite(port) ? port : 587, secure, user, pass, to, from };
+  return { host, port, secure, user, pass, to, from };
 }
 
 export function enquiryHtml(d: ContactInput): string {
